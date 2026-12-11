@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --bg: #0d0b24;
+  --text: #eeecff;
+  --muted: #a29ecb;
+  --glass: rgb(255 255 255 / 0.07);
+  --line: rgb(255 255 255 / 0.14);
+  --accent: #5ef2c2;
+  --equals: #ffb454;
+  --glow-a: #5b3df5;
+  --glow-b: #0fa88a;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #e9ebfb;
+  --text: #17143a;
+  --muted: #56527d;
+  --glass: rgb(255 255 255 / 0.6);
+  --line: rgb(23 20 58 / 0.12);
+  --accent: #00795c;
+  --equals: #a85a00;
+  --glow-a: #a795ff;
+  --glow-b: #7fe3c9;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-glass: var(--glass);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-equals: var(--equals);
+  --font-sans: "Sora", system-ui, sans-serif;
+  --font-display: "Chakra Petch", ui-monospace, monospace;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+}
+
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(24px);
+  box-shadow: 0 30px 80px rgb(0 0 0 / 0.25);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+body,
+.glass {
+  transition: background-color 0.4s, color 0.4s, border-color 0.4s;
+}
